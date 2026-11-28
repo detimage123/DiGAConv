@@ -1,0 +1,86 @@
+{
+  "seed": 20261128,
+  "sensor": "gf2",
+  "train_file": "data/gf2/train_gf2_19809.h5",
+  "validation_file": "data/gf2/valid_gf2_19809.h5",
+  "test_rr_file": "data/gf2/test_gf2_multiExm1.h5",
+  "test_fr_file": "data/gf2/test_gf2_OrigScale_multiExm1.h5",
+  "model": {
+    "ms_channels": 4,
+    "width": 64,
+    "blocks": 10,
+    "kernel_size": 3,
+    "diffusion_steps": 4,
+    "modulation": "raw",
+    "residual_scale": 0.1,
+    "schedule": "linear"
+  },
+  "batch_per_gpu": 32,
+  "validation_batch": 96,
+  "validation_limit": null,
+  "validation_every": 5,
+  "weight_decay": 0,
+  "grad_clip": 1.0,
+  "amp": "none",
+  "ema_decay": 0.999,
+  "cache_device": "cuda",
+  "stages": {
+    "s1": {
+      "epochs": 400,
+      "lr": 0.0001,
+      "min_lr": 1e-06,
+      "early_stopping": {
+        "min_epochs": 150,
+        "patience": 10
+      },
+      "weight_decay": 1e-05
+    },
+    "s2": {
+      "epochs": 600,
+      "lr": 5e-05,
+      "min_lr": 1e-07,
+      "early_stopping": {
+        "min_epochs": 200
+      },
+      "weight_decay": 0
+    },
+    "s3": {
+      "epochs": 200,
+      "lr": 1e-05,
+      "min_lr": 1e-07,
+      "early_stopping": {
+        "min_epochs": 60
+      },
+      "weight_decay": 0
+    }
+  },
+  "protocol": {
+    "dataset_split": "PanCollection fixed train/validation files; separate 20-scene test",
+    "validation_selection": "S1 oracle L1; S2 pure-Gaussian generated-guidance L1; S3 no-GT image L1",
+    "test_checkpoint_selection": "Periodic test reporting; weights and early stopping use validation loss only",
+    "report_crops": [
+      0,
+      21
+    ],
+    "crop21_is_matlab_indexing": true,
+    "q2n_block_and_shift": 32,
+    "prediction_clip": [
+      0,
+      1023
+    ],
+    "inference_seed": 20261126,
+    "initialization": "Train all three stages from random initialization for each sensor",
+    "final_inference": "Eight-way TTA, fixed inference seed 20261126; reduced/full-resolution evaluation",
+    "recipe": "Accepted GF2 training configuration"
+  },
+  "max_gpus": 2,
+  "metric_every": 10,
+  "test_every": 10,
+  "checkpoint_every": 5,
+  "monitor_full_resolution": true,
+  "early_stopping": {
+    "enabled": true,
+    "patience": 15,
+    "min_delta": 1e-05
+  }
+}

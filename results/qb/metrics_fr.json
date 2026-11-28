@@ -1,0 +1,241 @@
+{
+  "dataset": {
+    "path": "data/qb/test_qb_OrigScale_multiExm1.h5",
+    "datasets": {
+      "lms": {
+        "shape": [
+          20,
+          4,
+          512,
+          512
+        ],
+        "dtype": "float64",
+        "first_sample_min": -46.04094414607413,
+        "first_sample_max": 506.8281974139761
+      },
+      "ms": {
+        "shape": [
+          20,
+          4,
+          128,
+          128
+        ],
+        "dtype": "float64",
+        "first_sample_min": 1.0,
+        "first_sample_max": 497.0
+      },
+      "pan": {
+        "shape": [
+          20,
+          1,
+          512,
+          512
+        ],
+        "dtype": "float64",
+        "first_sample_min": 1.0,
+        "first_sample_max": 2047.0
+      }
+    }
+  },
+  "checkpoint": {
+    "path": "checkpoints/qb.pt",
+    "selected_stage": "s3",
+    "selected_epoch": 160,
+    "selected_using": "validation L1; EMA weights; no test data used",
+    "model_config": {
+      "ms_channels": 4,
+      "width": 64,
+      "blocks": 14,
+      "kernel_size": 3,
+      "diffusion_steps": 4,
+      "modulation": "raw",
+      "residual_scale": 0.1,
+      "schedule": "linear",
+      "guidance_rms_limits": [
+        0.9471074342727661,
+        1.250749945640564,
+        1.546822428703308,
+        1.6630454063415527,
+        1.8961424827575684,
+        2.0513243675231934,
+        2.2863662242889404,
+        2.522962808609009,
+        2.782411575317383,
+        3.5999960899353027,
+        3.5999960899353027,
+        3.5999960899353027,
+        3.5999960899353027,
+        3.5999960899353027
+      ],
+      "guidance_jitter_std": 0.025,
+      "guidance_scale_jitter": 0.1
+    }
+  },
+  "seed": 20261126,
+  "tta": "x8",
+  "baseline": false,
+  "oracle_gt_diagnostic": false,
+  "inference_path": "deployment_no_gt",
+  "inference_seconds_per_image": [
+    0.8749000323005021,
+    0.5900564817711711,
+    0.25700293900445104,
+    0.41603241302073,
+    0.2569500249810517,
+    0.25691777002066374,
+    0.5810027159750462,
+    0.4364665071479976,
+    0.2570063932798803,
+    0.5819321349263191,
+    0.25704490579664707,
+    0.5821683402173221,
+    0.25717072235420346,
+    0.48711368534713984,
+    0.25695043290033937,
+    0.31837915489450097,
+    0.2591360229998827,
+    0.257020213175565,
+    0.34091372415423393,
+    0.2570217940956354
+  ],
+  "protocol": {
+    "radiometric_max": 2047,
+    "prediction_clip": [
+      0,
+      2047
+    ],
+    "q2n": "DLPan MATLAB port, uint16 rounding, 32x32 blocks and shift",
+    "SCC": "DLPan Sobel gradient magnitude cosine",
+    "crop21": "MATLAB 21:end-21 indexing: remove 20 top/left and 21 bottom/right",
+    "paper_split_equivalence": "Author confirmed public fixed PanCollection split",
+    "spatial_inference": {
+      "mode": "whole_image",
+      "tile_size": 0,
+      "stride": null,
+      "noise": "one fixed vector per image, shared across local windows"
+    },
+    "full_resolution": "DLPan Toolbox 1.0 QNR (flag_orig_paper=0), 32x32 blocks, bicubic AA + interp23tap PAN filtering"
+  },
+  "reference_metrics_available": false,
+  "no_reference_metrics_available": true,
+  "protocols": {
+    "full_resolution": {
+      "per_image": [
+        {
+          "D_lambda": 0.1280744790423873,
+          "D_s": 0.07328476035663248,
+          "QNR": 0.8080266681054021
+        },
+        {
+          "D_lambda": 0.0754934198958538,
+          "D_s": 0.026859026859837112,
+          "QNR": 0.8996752330370328
+        },
+        {
+          "D_lambda": 0.1339798570804164,
+          "D_s": 0.08626634981434636,
+          "QNR": 0.7913117463242126
+        },
+        {
+          "D_lambda": 0.07472774562768757,
+          "D_s": 0.030301847865202902,
+          "QNR": 0.8972347952864294
+        },
+        {
+          "D_lambda": 0.06886286526252762,
+          "D_s": 0.05823151470464663,
+          "QNR": 0.8769156089839648
+        },
+        {
+          "D_lambda": 0.05153501011051492,
+          "D_s": 0.0280461953493817,
+          "QNR": 0.9218641555009952
+        },
+        {
+          "D_lambda": 0.12187183575087958,
+          "D_s": 0.06471036524007587,
+          "QNR": 0.8213041700129625
+        },
+        {
+          "D_lambda": 0.010043831964744602,
+          "D_s": 0.03061799058078185,
+          "QNR": 0.9596456994069651
+        },
+        {
+          "D_lambda": 0.009579031931224205,
+          "D_s": 0.0454330658271509,
+          "QNR": 0.9454231070299166
+        },
+        {
+          "D_lambda": 0.008686757789072297,
+          "D_s": 0.04516765801002756,
+          "QNR": 0.9465379447059329
+        },
+        {
+          "D_lambda": 0.01813758964929384,
+          "D_s": 0.0451234013232269,
+          "QNR": 0.9375574387642605
+        },
+        {
+          "D_lambda": 0.009616830285951172,
+          "D_s": 0.06589170408424094,
+          "QNR": 0.9251251349652382
+        },
+        {
+          "D_lambda": 0.008246198081936948,
+          "D_s": 0.08147501533659182,
+          "QNR": 0.9109506456966656
+        },
+        {
+          "D_lambda": 0.013004436150114327,
+          "D_s": 0.0754635274757321,
+          "QNR": 0.9125133969988741
+        },
+        {
+          "D_lambda": 0.06501272700486145,
+          "D_s": 0.052519562692826344,
+          "QNR": 0.8858821502940756
+        },
+        {
+          "D_lambda": 0.026886863508210995,
+          "D_s": 0.0658930419873506,
+          "QNR": 0.9089917517304931
+        },
+        {
+          "D_lambda": 0.01480098921172579,
+          "D_s": 0.07042146426879306,
+          "QNR": 0.9158198538523975
+        },
+        {
+          "D_lambda": 0.028282884694304983,
+          "D_s": 0.06318569219805811,
+          "QNR": 0.9103184967544045
+        },
+        {
+          "D_lambda": 0.011834221024931221,
+          "D_s": 0.05299806745774671,
+          "QNR": 0.9357949023615112
+        },
+        {
+          "D_lambda": 0.013824401458219513,
+          "D_s": 0.0656067891393865,
+          "QNR": 0.9214757839938416
+        }
+      ],
+      "summary": {
+        "D_lambda": {
+          "mean": 0.044625098776242926,
+          "std": 0.043094908983066775
+        },
+        "D_s": {
+          "mean": 0.05637485202860182,
+          "std": 0.018023317380042547
+        },
+        "QNR": {
+          "mean": 0.9016184341902788,
+          "std": 0.04583490516903972
+        }
+      }
+    }
+  }
+}

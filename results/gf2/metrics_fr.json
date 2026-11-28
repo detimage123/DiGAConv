@@ -1,0 +1,234 @@
+{
+  "dataset": {
+    "path": "data/gf2/test_gf2_OrigScale_multiExm1.h5",
+    "datasets": {
+      "lms": {
+        "shape": [
+          20,
+          4,
+          512,
+          512
+        ],
+        "dtype": "float64",
+        "first_sample_min": 107.72084993261801,
+        "first_sample_max": 962.0339048554258
+      },
+      "ms": {
+        "shape": [
+          20,
+          4,
+          128,
+          128
+        ],
+        "dtype": "float64",
+        "first_sample_min": 114.0,
+        "first_sample_max": 961.0
+      },
+      "pan": {
+        "shape": [
+          20,
+          1,
+          512,
+          512
+        ],
+        "dtype": "float64",
+        "first_sample_min": 127.0,
+        "first_sample_max": 956.0
+      }
+    }
+  },
+  "checkpoint": {
+    "path": "checkpoints/gf2.pt",
+    "selected_stage": "s3",
+    "selected_epoch": 130,
+    "selected_using": "validation L1; EMA weights; no test data used",
+    "model_config": {
+      "ms_channels": 4,
+      "width": 64,
+      "blocks": 10,
+      "kernel_size": 3,
+      "diffusion_steps": 4,
+      "modulation": "raw",
+      "residual_scale": 0.1,
+      "schedule": "linear"
+    }
+  },
+  "seed": 20261126,
+  "tta": "x8",
+  "baseline": false,
+  "oracle_gt_diagnostic": false,
+  "inference_path": "deployment_no_gt",
+  "inference_seconds_per_image": [
+    0.4527035220526159,
+    0.20236183609813452,
+    0.20282938797026873,
+    0.2025590161792934,
+    0.20292592514306307,
+    0.2027932363562286,
+    0.2028518859297037,
+    0.20288437837734818,
+    0.20297374529764056,
+    0.203005351126194,
+    0.20283502619713545,
+    0.2027863380499184,
+    0.2028584680519998,
+    0.20279211970046163,
+    0.20283318310976028,
+    0.20283232582733035,
+    0.20285084890201688,
+    0.20297173783183098,
+    0.20277435379102826,
+    0.2027708189561963
+  ],
+  "protocol": {
+    "radiometric_max": 1023,
+    "prediction_clip": [
+      0,
+      1023
+    ],
+    "q2n": "DLPan MATLAB port, uint16 rounding, 32x32 blocks and shift",
+    "SCC": "DLPan Sobel gradient magnitude cosine",
+    "crop21": "MATLAB 21:end-21 indexing: remove 20 top/left and 21 bottom/right",
+    "paper_split_equivalence": "Author confirmed public fixed PanCollection split",
+    "full_resolution": "DLPan Toolbox 1.0 QNR (flag_orig_paper=0), 32x32 blocks, bicubic AA + interp23tap PAN filtering"
+  },
+  "reference_metrics_available": false,
+  "no_reference_metrics_available": true,
+  "protocols": {
+    "full_resolution": {
+      "per_image": [
+        {
+          "D_lambda": 0.03778393238597155,
+          "D_s": 0.044916028975068356,
+          "QNR": 0.9189971428408005
+        },
+        {
+          "D_lambda": 0.025621448962458732,
+          "D_s": 0.01931959843318548,
+          "QNR": 0.9555539487095868
+        },
+        {
+          "D_lambda": 0.02057063691107359,
+          "D_s": 0.04009471561132108,
+          "QNR": 0.9401594213144986
+        },
+        {
+          "D_lambda": 0.020331420423020923,
+          "D_s": 0.03833972586922499,
+          "QNR": 0.9421083547933047
+        },
+        {
+          "D_lambda": 0.01110441264720811,
+          "D_s": 0.03416279209261508,
+          "QNR": 0.955112153000754
+        },
+        {
+          "D_lambda": 0.01668276533896541,
+          "D_s": 0.024242433159185173,
+          "QNR": 0.9594792323254897
+        },
+        {
+          "D_lambda": 0.02724547687281152,
+          "D_s": 0.03816071879394982,
+          "QNR": 0.9356335113145892
+        },
+        {
+          "D_lambda": 0.014249237328629094,
+          "D_s": 0.025689815682834183,
+          "QNR": 0.9604270072691301
+        },
+        {
+          "D_lambda": 0.021581213103555763,
+          "D_s": 0.02940541737171884,
+          "QNR": 0.9496479741034234
+        },
+        {
+          "D_lambda": 0.01839672549227424,
+          "D_s": 0.030066585840188065,
+          "QNR": 0.9520898153937295
+        },
+        {
+          "D_lambda": 0.019043189436846585,
+          "D_s": 0.029006216300230148,
+          "QNR": 0.9525029651347747
+        },
+        {
+          "D_lambda": 0.01525591988653388,
+          "D_s": 0.02762385871455955,
+          "QNR": 0.9575416487744128
+        },
+        {
+          "D_lambda": 0.008208122433979984,
+          "D_s": 0.017374412941020656,
+          "QNR": 0.9745600759336378
+        },
+        {
+          "D_lambda": 0.017545442967875524,
+          "D_s": 0.02308831415894358,
+          "QNR": 0.9597713375724811
+        },
+        {
+          "D_lambda": 0.029124660842188843,
+          "D_s": 0.04216662776070168,
+          "QNR": 0.9299368001294986
+        },
+        {
+          "D_lambda": 0.029979320836507544,
+          "D_s": 0.035334023899721456,
+          "QNR": 0.9357459453027055
+        },
+        {
+          "D_lambda": 0.03226860388268942,
+          "D_s": 0.052090605904034734,
+          "QNR": 0.9173216813412025
+        },
+        {
+          "D_lambda": 0.02146820366717886,
+          "D_s": 0.017588514618866888,
+          "QNR": 0.9613208755279953
+        },
+        {
+          "D_lambda": 0.028995755499496983,
+          "D_s": 0.026919433123341843,
+          "QNR": 0.9448653606781906
+        },
+        {
+          "D_lambda": 0.06141064074421319,
+          "D_s": 0.043463727594981405,
+          "QNR": 0.8977947670215451
+        }
+      ],
+      "summary": {
+        "D_lambda": {
+          "mean": 0.02384335648317399,
+          "std": 0.011547228902595937
+        },
+        "D_s": {
+          "mean": 0.03195267834228465,
+          "std": 0.009708532296576266
+        },
+        "QNR": {
+          "mean": 0.9450285009240875,
+          "std": 0.018364346907443336
+        }
+      }
+    }
+  },
+  "paper_target_comparison": {
+    "D_lambda": {
+      "target": 0.0193,
+      "measured": 0.02384335648317399,
+      "meets_target": false
+    },
+    "D_s": {
+      "target": 0.059,
+      "measured": 0.03195267834228465,
+      "meets_target": true
+    },
+    "QNR": {
+      "target": 0.9229,
+      "measured": 0.9450285009240875,
+      "meets_target": true
+    }
+  }
+}

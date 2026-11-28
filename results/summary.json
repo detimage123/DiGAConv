@@ -1,0 +1,176 @@
+{
+  "protocol": {
+    "test_images_per_sensor": 20,
+    "tta": "x8",
+    "seed": 20261126,
+    "rr_crop": 0,
+    "spatial_inference": "whole_image"
+  },
+  "sensors": {
+    "gf2": {
+      "checkpoint": "checkpoints/gf2.pt",
+      "model_config": {
+        "ms_channels": 4,
+        "width": 64,
+        "blocks": 10,
+        "kernel_size": 3,
+        "diffusion_steps": 4,
+        "modulation": "raw",
+        "residual_scale": 0.1,
+        "schedule": "linear"
+      },
+      "selected_stage": "s3",
+      "selected_epoch": 130,
+      "released_metrics": {
+        "SAM": 0.6483593625758239,
+        "ERGAS": 0.5817412055294668,
+        "Q2n": 0.9851007920624463,
+        "SCC": 0.9923251298830973,
+        "D_lambda": 0.02384335648317399,
+        "D_s": 0.03195267834228465,
+        "QNR": 0.9450285009240875
+      },
+      "paper_metrics": {
+        "SAM": 0.6875,
+        "ERGAS": 0.6241,
+        "Q2n": 0.9832,
+        "SCC": 0.9918,
+        "D_lambda": 0.0193,
+        "D_s": 0.059,
+        "QNR": 0.9229
+      },
+      "better_than_paper": {
+        "SAM": true,
+        "ERGAS": true,
+        "Q2n": true,
+        "SCC": true,
+        "D_lambda": false,
+        "D_s": true,
+        "QNR": true
+      },
+      "better_count": 6
+    },
+    "qb": {
+      "checkpoint": "checkpoints/qb.pt",
+      "model_config": {
+        "ms_channels": 4,
+        "width": 64,
+        "blocks": 14,
+        "kernel_size": 3,
+        "diffusion_steps": 4,
+        "modulation": "raw",
+        "residual_scale": 0.1,
+        "schedule": "linear",
+        "guidance_rms_limits": [
+          0.9471074342727661,
+          1.250749945640564,
+          1.546822428703308,
+          1.6630454063415527,
+          1.8961424827575684,
+          2.0513243675231934,
+          2.2863662242889404,
+          2.522962808609009,
+          2.782411575317383,
+          3.5999960899353027,
+          3.5999960899353027,
+          3.5999960899353027,
+          3.5999960899353027,
+          3.5999960899353027
+        ],
+        "guidance_jitter_std": 0.025,
+        "guidance_scale_jitter": 0.1
+      },
+      "selected_stage": "s3",
+      "selected_epoch": 160,
+      "released_metrics": {
+        "SAM": 4.3153218773315105,
+        "ERGAS": 3.481742906861662,
+        "Q2n": 0.9367949437589974,
+        "SCC": 0.9846513805399761,
+        "D_lambda": 0.044625098776242926,
+        "D_s": 0.05637485202860182,
+        "QNR": 0.9016184341902788
+      },
+      "paper_metrics": {
+        "SAM": 4.3307,
+        "ERGAS": 3.5653,
+        "Q2n": 0.9381,
+        "SCC": 0.9836,
+        "D_lambda": 0.0358,
+        "D_s": 0.034,
+        "QNR": 0.9315
+      },
+      "better_than_paper": {
+        "SAM": true,
+        "ERGAS": true,
+        "Q2n": false,
+        "SCC": true,
+        "D_lambda": false,
+        "D_s": false,
+        "QNR": false
+      },
+      "better_count": 3
+    },
+    "wv3": {
+      "checkpoint": "checkpoints/wv3.pt",
+      "model_config": {
+        "ms_channels": 8,
+        "width": 64,
+        "blocks": 14,
+        "kernel_size": 3,
+        "diffusion_steps": 4,
+        "modulation": "raw",
+        "residual_scale": 0.1,
+        "schedule": "linear",
+        "guidance_jitter_std": 0.025,
+        "guidance_scale_jitter": 0.1,
+        "guidance_rms_limits": [
+          1.0085121393203735,
+          1.2636585235595703,
+          1.6501482725143433,
+          1.8160279989242554,
+          1.9064546823501587,
+          2.0971882343292236,
+          1.9955161809921265,
+          2.176884174346924,
+          2.5909371376037598,
+          2.9958200454711914,
+          2.9958200454711914,
+          2.9958200454711914,
+          2.9958200454711914,
+          2.9958200454711914
+        ]
+      },
+      "selected_stage": "s3",
+      "selected_epoch": 235,
+      "released_metrics": {
+        "SAM": 2.7943469384101145,
+        "ERGAS": 2.0685005406196186,
+        "Q2n": 0.9188531529105228,
+        "SCC": 0.9869325056214127,
+        "D_lambda": 0.04616334304292139,
+        "D_s": 0.061418064594523744,
+        "QNR": 0.8976741002427575
+      },
+      "paper_metrics": {
+        "SAM": 2.8732,
+        "ERGAS": 2.1098,
+        "Q2n": 0.9209,
+        "SCC": 0.9868,
+        "D_lambda": 0.0195,
+        "D_s": 0.0335,
+        "QNR": 0.9467
+      },
+      "better_than_paper": {
+        "SAM": true,
+        "ERGAS": true,
+        "Q2n": false,
+        "SCC": true,
+        "D_lambda": false,
+        "D_s": false,
+        "QNR": false
+      },
+      "better_count": 3
+    }
+  }
+}
