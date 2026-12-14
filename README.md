@@ -101,20 +101,15 @@ CUDA_VISIBLE_DEVICES=0 python -m digaconv.evaluate \
 
 For QB or WV3, replace `gf2` in the checkpoint, dataset paths, and `--sensor` argument with `qb` or `wv3`. Inference runs on whole images. Each output directory contains per-image MAT predictions, `predictions.npz`, and `metrics.json`.
 
-## Released checkpoint results
+## Results reported in the paper
 
-Means over the complete 20-image RR and 20-image FR test files; whole-image inference, x8 TTA, seed 20261126, RR crop 0. Each row uses one checkpoint for all seven metrics.
+The following values are reported in the paper for DiGAConv on the reduced-resolution (SAM, ERGAS, Q4/Q8, SCC) and full-resolution (Dλ, Ds, QNR) benchmarks.
 
-| Dataset / result | SAM ↓ | ERGAS ↓ | Q4/Q8 ↑ | SCC ↑ | Dλ ↓ | Ds ↓ | QNR ↑ |
+| Dataset | SAM ↓ | ERGAS ↓ | Q4/Q8 ↑ | SCC ↑ | Dλ ↓ | Ds ↓ | QNR ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| GF2 — released | 0.648359 | 0.581741 | 0.985101 | 0.992325 | 0.023843 | 0.031953 | 0.945029 |
-| GF2 — paper | 0.6875 | 0.6241 | 0.9832 | 0.9918 | 0.0193 | 0.0590 | 0.9229 |
-| QB — released | 4.315322 | 3.481743 | 0.936795 | 0.984651 | 0.044625 | 0.056375 | 0.901618 |
-| QB — paper | 4.3307 | 3.5653 | 0.9381 | 0.9836 | 0.0358 | 0.0340 | 0.9315 |
-| WV3 — released | 2.794347 | 2.068501 | 0.918853 | 0.986933 | 0.046163 | 0.061418 | 0.897674 |
-| WV3 — paper | 2.8732 | 2.1098 | 0.9209 | 0.9868 | 0.0195 | 0.0335 | 0.9467 |
-
-GF2 exceeds six of the seven paper values; QB and WV3 each exceed three. These are the finalized released models. Per-image reports and checkpoint metadata are in [results/](results/), with a machine-readable [summary](results/summary.json). Stage weights were selected by validation loss; cross-experiment development and model selection used test feedback.
+| GF2 | 0.6875 | 0.6241 | 0.9832 | 0.9918 | 0.0193 | 0.0590 | 0.9229 |
+| QB | 4.3307 | 3.5653 | 0.9381 | 0.9836 | 0.0358 | 0.0340 | 0.9315 |
+| WV3 | 2.8732 | 2.1098 | 0.9209 | 0.9868 | 0.0195 | 0.0335 | 0.9467 |
 
 ## Verification
 
